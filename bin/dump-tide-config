@@ -1,0 +1,22 @@
+#!/usr/bin/env fish
+# Regenerate tide_prompt.fish from the live Tide universal variables.
+# Run this after changing your prompt with `tide configure` so the repo
+# snapshot stays current. Writes to the repo root's tide_prompt.fish.
+
+set -l out (path dirname (status filename))/../tide_prompt.fish
+
+begin
+    echo "# tide_prompt.fish — full Tide prompt configuration snapshot."
+    echo "# Regenerate with: bin/dump-tide-config (see README). Restore: source this file."
+    echo "# All Tide settings are fish universal variables; this captures them verbatim."
+    echo ""
+    for v in (set -U --names | string match "tide_*")
+        set -l vals
+        for e in $$v
+            set -a vals (string escape -- $e)
+        end
+        echo "set -U $v $vals"
+    end
+end >$out
+
+echo "Wrote "(count (cat $out))" lines to $out"
