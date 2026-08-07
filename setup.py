@@ -137,6 +137,41 @@ if __name__ == "__main__":
         print(" -- ", cmd)
         call(cmd, shell=True)
 
+    # Fish shell: symlink functions/ and config into ~/.config/fish/
+    fish_func_dir = os.path.join(home_dir, ".config", "fish", "functions")
+    fish_conf_src = os.path.join(os.getcwd(), "config.fish")
+    fish_conf_dst = os.path.join(home_dir, ".config", "fish", "config.fish")
+    fish_plugins_src = os.path.join(os.getcwd(), "fish_plugins")
+    fish_plugins_dst = os.path.join(home_dir, ".config", "fish", "fish_plugins")
+    call('mkdir -p %s' % fish_func_dir, shell=True)
+
+    func_dir = os.path.join(os.getcwd(), "functions")
+    if path.isdir(func_dir):
+        for file_name in os.listdir(func_dir):
+            if not file_name.endswith('.fish'):
+                continue
+            src = os.path.join(func_dir, file_name)
+            dst = os.path.join(fish_func_dir, file_name)
+            if path.exists(dst) or path.islink(dst):
+                os.remove(dst)
+            cmd = "ln -s %s %s" % (src, dst)
+            print(" -- ", cmd)
+            call(cmd, shell=True)
+
+    if path.isfile(fish_conf_src):
+        if path.exists(fish_conf_dst) or path.islink(fish_conf_dst):
+            os.remove(fish_conf_dst)
+        cmd = "ln -s %s %s" % (fish_conf_src, fish_conf_dst)
+        print(" -- ", cmd)
+        call(cmd, shell=True)
+
+    if path.isfile(fish_plugins_src):
+        if path.exists(fish_plugins_dst) or path.islink(fish_plugins_dst):
+            os.remove(fish_plugins_dst)
+        cmd = "ln -s %s %s" % (fish_plugins_src, fish_plugins_dst)
+        print(" -- ", cmd)
+        call(cmd, shell=True)
+
     # Copy the dotfiles
     cwd = os.getcwd()
     call('mkdir -p ~/.vim', shell=True)

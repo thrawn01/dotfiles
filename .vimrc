@@ -2,6 +2,10 @@
 " Maintainer:  Derrick J Wippler <thrawn01@gmail.com>
 " ======================================================
 
+if &shell =~# 'fish$'
+  set shell=/bin/sh
+endif
+
 set ch=1            " Make command line 1 line high
 set mousehide       " Hide the mouse when typing text
 set dir=~/.vimswap  " Don't litter the filesystem with swapfiles
